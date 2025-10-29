@@ -1,0 +1,59 @@
+/*
+** EPITECH PROJECT, 2023
+** my_getnbr
+** File description:
+** PHOS
+*/
+
+#include "my.h"
+
+int verifneg(char c, char operator)
+{
+    char d = '-';
+    if (c == '-' && operator >= '0' && operator <= '9')
+        return 1;
+    return 0;
+}
+
+int is_num(char c)
+{
+    if (c >= '0' && c <= '9')
+        return 0;
+    return 1;
+}
+
+int is_break(char c, char c2)
+{
+    if (c >= '0' && c <= '9' && c2 < '0' || c2 > '9')
+        return 1;
+    return 0;
+}
+
+int convert_neg(int j, int tmp)
+{
+    if (j == 1) {
+        tmp = tmp - (tmp * 2);
+        return tmp;
+    } else
+    return tmp;
+}
+
+int get_nbr(char const *str)
+{
+    int tmp = 0;
+    int i = 0;
+    int j = 0;
+    while (str[i] != '\0') {
+        if (verifneg(str[i], str[i + 1]) == 1)
+            j = 1;
+        if (is_num(str[i]) == 0) {
+            tmp = tmp * 10;
+            tmp = tmp + str[i] - '0';
+        }
+        if (is_break(str[i], str[i + 1]) == 1)
+            break;
+        i++;
+    }
+    tmp = convert_neg(j, tmp);
+    return tmp;
+}
